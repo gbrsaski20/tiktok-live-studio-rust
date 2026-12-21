@@ -42,7 +42,7 @@ Kebutuhan: Windows 10/11 64-bit, WebView2 Runtime, internet.
 ## Checksum
 ```
 SHA256 (TikTok-Live-Studio-Rust-v1.7.0-portable.zip):
-98fa60007e709ece8fbfec4cf84d345a76a6004a7e66d8a2885d18f5775518c6
+1973ba37564f6fb8c01f436ad561abd77ef3b5da2452db42461344bae7e7488f
 ```
 
 ## Lisensi
