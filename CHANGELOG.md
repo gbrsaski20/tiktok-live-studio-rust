@@ -3,6 +3,16 @@
 Semua perubahan penting pada TikTok LIVE Studio Rust dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
 
+## [1.7.1] - 2026-12-21
+
+### Diperbaiki (Bug)
+- **Install engine pertama kali gagal di build tanpa `.runtime`** (`Settings → Engine → Update engine`): folder `scripts/extract_mediasdk_proto.js` tidak ikut masuk paket ZIP sehingga proses berhenti di tahap ekstraksi schema MediaSDK setelah download selesai. File helper `scripts/` sekarang disertakan di ZIP rilis.
+- **Timeout update engine**: batas waktu tombol Update engine dinaikkan dari 5 menit menjadi 30 menit agar download engine ±357 MB di koneksi lambat tidak dianggap gagal.
+- **Versi aplikasi** dinaikkan ke 1.7.1 (About & judul versi).
+
+### Diverifikasi
+- Install dari folder bersih (tanpa `.runtime`): download engine resmi 1.41.2 (357,5 MB) → verifikasi Authenticode semua `.exe`/`.dll` → ekstrak schema MediaSDK → `.runtime` terpasang (766 MB) → aplikasi otomatis `bridge ready 1.41.2` dan preview attach 60 fps.
+
 ## [1.7.0] - 2026-12-21
 
 Rilis publik pertama (portable, tanpa installer). **Paket ZIP tidak menyertakan engine TikTok** — engine resmi 1.41.2 diunduh pengguna lewat **Settings → Engine** saat pertama kali jalan.
