@@ -1,0 +1,63 @@
+# Changelog
+
+Semua perubahan penting pada TikTok LIVE Studio Rust dicatat di file ini.
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
+
+## [1.7.0] - 2026-12-21
+
+Rilis publik pertama (portable, tanpa installer).
+
+### Ditambahkan (Fitur)
+- **Go LIVE sungguhan ke TikTok** lewat engine resmi 1.41.2: create room, upload cover, pilih topik, game picker (1500+ game + custom), visibility, gift/chat auth, dan ping anchor berkala saat LIVE.
+- **Encoder otomatis sesuai GPU** (DXGI): AMD H264_AMF, NVIDIA H264_NVENC_EX, Intel H264_QSV.
+- **Preview real-time 60 fps** melalui shared texture D3D11 + stream MJPEG dari host (fallback snapshot bila stream gagal).
+- **Manajemen scene & sumber lengkap**: multi-scene, duplicate, reorder, lock, visible, drag/resize/rotate, source settings.
+- **Teks overlay**: 12 preset, gradient, background, outline, letter-spacing, uppercase, live preview; PNG overlay mengikuti aspek kotak.
+- **Transisi GPU** antar scene (fade/slide/swipe, durasi bisa diatur).
+- **Dual Canvas**: kanvas landscape + portrait tampil berdampingan, sumber otomatis dibagi dua dengan geometri terpisah (portrait disimpan per sumber), kanvas portrait bisa digeser/resize/double-click, overlay interaktif di atas preview.
+- **Floating LIVE Chat & LIVE Performance**: jendela borderless selalu-di-atas, tombol pin/lepas pin, auto-muncul saat LIVE ketika Studio tertimpa aplikasi lain, sinkron via push 800 ms.
+- **Tray icon & safe mode**: sembunyi ke tray saat jendela ditutup ketika LIVE, tooltip timer LIVE, notifikasi balloon (LIVE mulai/berakhir/engine terputus), menu Buka/End LIVE/Keluar; Keluar diblok saat LIVE.
+- **Soundboard**: 12 pad bawaan + pad custom (upload audio MP3/WAV/OGG/M4A/FLAC maks 15 MB), hotkey per pad (satu tombol atau kombinasi), hapus pad custom.
+- **Teks penyambutan join**: banner otomatis di stream saat penonton join, template `{user}`, durasi, posisi atas/bawah, opsi kirim ke chat TikTok (throttle 5 dtk), tombol tes.
+- **Mobile to PC (scrcpy)**: deteksi perangkat Android, mode layar/kamera, facing, resolusi, FPS, bitrate, auto-add sumber ke scene.
+- **Audio Settings baru**: kartu Mikrofon, Audio PC, Monitor/headphone + channel tambahan, noise suppression, level meter.
+- **Hotkey aplikasi**: 9 aksi inti di Settings (record, deteksi duplikat, reset).
+- **Tools LIVE**: Goal, Countdown, Poll (vote dari chat LIVE).
+- **Profil & akun**: avatar asli, modal profil, copy UID/link, ganti bahasa, logout/login.
+- **Engine updater resmi** dari dalam aplikasi (cek, unduh, verifikasi, swap `.runtime`, start ulang).
+- **Workspace persistence** di `.userdata/workspace.json` (scene, sumber, audio, settings, hotkey), splash screen.
+- **Dukungan bahasa** Indonesia & English, logo & branding sendiri.
+
+### Diubah
+- UI di-embed ke dalam exe (satu exe + `WebView2Loader.dll`), tanpa Electron/Node untuk frontend.
+- Kualitas preview ditingkatkan: caps 30 fps saat offline, skip saat jendela tersembunyi, audio meter di-throttle.
+- Hotkey soundboard dipindah ke menu **Soundboard** (bukan lagi di Settings); tab soundboard di dock bawah dihapus; tombol Help dihapus.
+- Menu sidebar dipisah: **Floating** (panel mengambang) dan **Mobile** (HP ke PC).
+- `BridgeClient::shutdown` dibuat non-blocking agar aplikasi selalu bisa ditutup meski engine sibuk.
+- Engine bridge sekarang menyinkronkan sumber visual (layar, kamera, game/window, media, browser, gambar) antara landscape dan portrait lewat clone visual.
+
+### Diperbaiki (Bug)
+- **Go LIVE tidak muncul di TikTok**: `plainText` ingest diperbaiki menjadi JSON `{uid, roomId, aid, timestamp}` + `vpaasConfig`; ping anchor status 2 dikirim berkala.
+- **Error `OUTPUT_INVALID_VIDEO_CODEC`** di GPU AMD: pemilihan encoder tidak lagi memaksa NVENC.
+- **Teks overlay gepeng** saat kotak di-resize: PNG overlay dirender sesuai aspek kotak.
+- **Floating chat blank putih & tidak bisa ditutup**: WebView2 float tidak lagi dibuat saat runtime (penyebab deadlock UI thread); kedua jendela floating dibuat sekali saat startup dalam keadaan tersembunyi, buka/tutup hanya show/hide, dan tidak dihancurkan.
+- **Aplikasi tidak bisa ditutup/di-hide**: deadlock pada shutdown bridge (pipe penuh) dihilangkan; penutupan kini instan.
+- **Preview portrait tidak muncul / hanya mock**: kanvas portrait kini mengambil snapshot live canvas portrait dari engine dan menampilkannya; box sumber transparan tetap bisa digeser/resize.
+- **Kontrol resize portrait tidak berfungsi**: handle resize tidak lagi terblokir overlay preview.
+- **Isi layar portrait gepeng/beda frame**: sumber capture dipakai bersama (CloneVisual) dan engine menjaga rasio aspek dengan center-crop (cover) saat kotak berbeda rasio.
+- **Audio device tidak terdeteksi** saat kamera belum siap: fallback ke `listSources(false)` + tombol refresh.
+- **Klip layar kamera/HP** dan window capture lebih stabil; filter duplikat/cleanup layer diperbaiki.
+- **Soundboard hotkey Shift+angka** tidak terdeteksi: memakai `e.code` (Digit/Key/F) agar Shift+digit tetap benar.
+- **Shortcut floating chat bentrok dengan WebView2**: default dipindah ke `Ctrl+Alt+C` / `Ctrl+Alt+P`, migrasi otomatis dari default lama.
+- **Mikrofon/desktop mute & volume** tidak sinkron ke engine setelah perubahan setting.
+
+### Diketahui masih (Known Issues)
+- Sinkronisasi preview **Dual Canvas portrait** di editor kadang masih terlihat berbeda dari landscape saat sumber layar merekam desktop yang menampilkan aplikasi ini sendiri (efek rekursif + latensi snapshot); perbaikan lanjutan akan dirilis terpisah.
+- Fitur Mobile (scrcpy) membutuhkan Android dengan USB debugging aktif; belum semua perangkat diuji.
+- Login TikTok memakai sesi engine resmi; jika engine hang saat start, tutup lalu buka ulang aplikasi.
+- Auto-kirim teks penyambutan ke chat TikTok dapat terkena rate limit platform.
+
+---
+
+## [Unreleased]
+- Perbaikan lanjutan sinkronisasi Dual Canvas portrait di editor.
