@@ -3,17 +3,20 @@
 Aplikasi live streaming TikTok native Windows yang ringan & portable: host Rust + WebView2 dengan engine resmi TikTok LIVE Studio 1.41.2.
 
 ## Asset
-- `TikTok-Live-Studio-Rust-v1.7.0-portable.zip` (366 MB) — paket portable siap ekstrak, **tanpa source code**.
+- `TikTok-Live-Studio-Rust-v1.7.0-portable.zip` (**23 MB**) — paket portable siap ekstrak, **tanpa source code & tanpa engine TikTok**.
 - `SHA256SUMS.txt` — checksum SHA-256.
 - Source code tidak dipublikasikan di repositori ini; hanya dokumentasi & build rilis.
 
 ## Cara pakai
 1. Unduh ZIP, ekstrak ke folder yang bisa ditulis (misal `D:/TikTok-Live-Studio`).
 2. Jalankan `TikTok-Live-Studio.exe`.
-3. Login TikTok lewat QR / browser di dalam aplikasi, lalu Go LIVE.
-4. Data (login, scene, setelan, log) tersimpan di `.userdata` di sebelah exe.
+3. **Pertama kali jalan:** buka **Settings → Engine**, klik **Install / Update Engine**. Aplikasi akan mengunduh engine resmi **TikTok LIVE Studio 1.41.2** dari server resmi TikTok ke folder `.runtime` (butuh internet, beberapa ratus MB) lalu menyiapkannya otomatis.
+4. Login TikTok lewat QR / browser di dalam aplikasi, lalu Go LIVE.
+5. Data (login, scene, setelan, log) tersimpan di `.userdata` di sebelah exe.
 
-Kebutuhan: Windows 10/11 64-bit, WebView2 Runtime, internet.
+Engine TikTok sengaja **tidak disertakan** di ZIP agar paket ringan (±23 MB) dan setiap pengguna mengambil engine langsung dari sumber resminya.
+
+Kebutuhan: Windows 10/11 64-bit, WebView2 Runtime, internet (untuk unduh engine & login).
 
 ## Highlight fitur
 - Go LIVE asli ke akun TikTok (cover, topik, game picker, encoder otomatis sesuai GPU).
@@ -36,6 +39,7 @@ Kebutuhan: Windows 10/11 64-bit, WebView2 Runtime, internet.
 
 ## Known issues
 - Preview Dual Canvas portrait di editor kadang masih terlihat beda dari landscape saat sumber layar merekam desktop aplikasi ini sendiri (efek rekursif + latensi snapshot) — perbaikan lanjutan menyusul.
+- Engine tidak disertakan di ZIP; perlu internet sekali untuk mengunduh engine lewat Settings → Engine.
 - Mobile scrcpy butuh USB debugging aktif.
 - Auto-kirim teks penyambutan ke chat TikTok bisa terkena rate limit platform.
 
