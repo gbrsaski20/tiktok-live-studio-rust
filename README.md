@@ -10,9 +10,12 @@ Aplikasi live streaming TikTok untuk Windows yang ringan, portable, dan native �
 ## Download & Install
 
 1. Buka tab **[Releases](../../releases/latest)**.
-2. Unduh **`TikTok-Live-Studio-Rust-v1.7.0-portable.zip`**.
+2. Unduh **`TikTok-Live-Studio-Rust-v1.7.0-portable.zip`** (±30 MB — **tanpa engine TikTok**).
 3. Ekstrak ZIP ke folder yang bisa ditulis (misal `D://TikTok-Live-Studio`), jangan jalankan langsung dari dalam ZIP.
 4. Jalankan **`TikTok-Live-Studio.exe`**.
+5. **Pertama kali jalan:** buka **Settings → Engine**, lalu klik **Install / Update Engine**. Aplikasi akan mengunduh engine resmi **TikTok LIVE Studio 1.41.2** dari server resmi TikTok ke folder `.runtime` (butuh koneksi internet, ukuran beberapa ratus MB) lalu otomatis menyiapkannya. Setelah itu engine bisa dipakai offline.
+
+Engine resmi TikTok sengaja **tidak disertakan** di paket rilis agar ZIP kecil dan setiap pengguna mengambil engine langsung dari sumber resminya.
 
 Tidak ada installer. Semua data (login, scene, pengaturan, log) disimpan di folder `.userdata` di sebelah exe, jadi folder bisa dipindah/di-backup sesuka hati.
 
