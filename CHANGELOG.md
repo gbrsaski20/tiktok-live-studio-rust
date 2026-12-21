@@ -5,7 +5,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [S
 
 ## [1.7.0] - 2026-12-21
 
-Rilis publik pertama (portable, tanpa installer).
+Rilis publik pertama (portable, tanpa installer). **Paket ZIP tidak menyertakan engine TikTok** — engine resmi 1.41.2 diunduh pengguna lewat **Settings → Engine** saat pertama kali jalan.
 
 ### Ditambahkan (Fitur)
 - **Go LIVE sungguhan ke TikTok** lewat engine resmi 1.41.2: create room, upload cover, pilih topik, game picker (1500+ game + custom), visibility, gift/chat auth, dan ping anchor berkala saat LIVE.
@@ -56,6 +56,7 @@ Rilis publik pertama (portable, tanpa installer).
 - Fitur Mobile (scrcpy) membutuhkan Android dengan USB debugging aktif; belum semua perangkat diuji.
 - Login TikTok memakai sesi engine resmi; jika engine hang saat start, tutup lalu buka ulang aplikasi.
 - Auto-kirim teks penyambutan ke chat TikTok dapat terkena rate limit platform.
+- Paket rilis tidak berisi `.runtime`; pengguna perlu internet sekali untuk mengunduh engine lewat Settings → Engine.
 
 ---
 
