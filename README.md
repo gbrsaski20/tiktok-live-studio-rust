@@ -10,10 +10,19 @@ Aplikasi live streaming TikTok untuk Windows yang ringan, portable, dan native �
 ## Download & Install
 
 1. Buka tab **[Releases](../../releases/latest)**.
-2. Unduh **`TikTok-Live-Studio-Rust-v1.7.2-portable.zip`** (±22 MB — **tanpa engine TikTok**).
+2. Unduh **`TikTok-Live-Studio-Rust-v1.7.3-portable.zip`** (±22 MB — **tanpa engine TikTok**).
 3. Ekstrak ZIP ke folder yang bisa ditulis (misal `D://TikTok-Live-Studio`), jangan jalankan langsung dari dalam ZIP.
-4. Jalankan **`TikTok-Live-Studio.exe`**.
-5. **Pertama kali jalan:** muncul popup **TikTok LIVE Engine Setup** otomatis. Klik **Download v1.41.2** — aplikasi mengunduh engine resmi **TikTok LIVE Studio 1.41.2** langsung dari server resmi TikTok, memverifikasi MD5 + tanda tangan digital, mengekstrak schema MediaSDK, lalu memasangnya ke `.runtime` dan langsung menyambung. Kalau di PC sudah terpasang TikTok LIVE Studio resmi, bisa juga klik **Copy from installed TikTok LIVE Studio** (menyalin engine dari instalasi lokal tanpa unduh ulang). Setelah itu engine bisa dipakai offline.
+4. Jalankan **`TikTok-Live-Studio.exe`** — atau klik dua kali **`Start-TikTok-Live-Studio.cmd`** (melewati peringatan SmartScreen dan otomatis membuka blokir file).
+5. **Pertama kali jalan:** muncul popup **TikTok LIVE Engine Setup** otomatis. Pilih salah satu:
+   - **Download v1.41.2** — aplikasi mengunduh engine resmi **TikTok LIVE Studio 1.41.2** langsung dari server resmi TikTok, memverifikasi MD5 + tanda tangan digital, mengekstrak schema MediaSDK, lalu memasangnya ke `.runtime` dan langsung menyambung; atau
+   - **Sudah punya TikTok LIVE Studio ori?** Klik **Copy from installed TikTok LIVE Studio** bila terdeteksi otomatis, atau arahkan sendiri foldernya: klik **Browse… / Pilih folder…** (atau tempel path-nya, misal `D:\TikTok LIVE Studio` atau `D:\TikTok LIVE Studio\1.41.2`) lalu klik **Check → Copy from installed TikTok LIVE Studio**. Berkas disalin ke `.runtime`, **tanpa unduh ulang**.
+   Opsi pakai folder lokal ini juga tersedia kapan saja di **Settings → Engine**.
+
+### Muncul "Windows protected your PC" (SmartScreen)?
+Build ini belum ditandatangani dengan sertifikat code-signing berbayar, jadi Windows SmartScreen bisa menampilkan peringatan saat pertama kali menjalankan exe hasil unduhan. Ini normal dan bukan virus — pilih salah satu cara:
+- **Cara tercepat:** jalankan lewat **`Start-TikTok-Live-Studio.cmd`** (script ini menghapus tanda "downloaded from the Internet" di semua file lalu membuka aplikasi).
+- **Atau** klik **More info → Run anyway** pada dialog SmartScreen (cukup sekali).
+- **Atau sebelum ekstrak:** klik kanan ZIP → **Properties** → centang **Unblock** → **OK**, lalu ekstrak ulang.
 
 Engine resmi TikTok sengaja **tidak disertakan** di paket rilis agar ZIP kecil dan setiap pengguna mengambil engine langsung dari sumber resminya.
 
