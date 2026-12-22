@@ -3,6 +3,27 @@
 Semua perubahan penting pada TikTok LIVE Studio Rust dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
 
+## [1.7.2] - 2026-12-22
+
+### Ditambahkan (Fitur)
+- **Popup `TikTok LIVE Engine Setup` otomatis saat engine belum terpasang** (alur pertama kali jalan, mengikuti TikTok Studio Rust by JiwanDev): tombol **Download v1.41.2** sekali klik, progress bar tahap unduh → verifikasi → ekstrak schema → finalisasi, lalu otomatis menutup saat engine `ready`.
+- **Pakai TikTok LIVE Studio yang sudah terpasang**: host mendeteksi instalasi resmi di PC (`engine.detectLocal`) dan popup menawarkan **Salin dari TikTok LIVE Studio terpasang** (`engine.stageLocal` → `ensure_runtime_staged`, tanpa unduh ±357 MB).
+- Detail error bisa dibuka/disalin dari popup bila setup gagal.
+
+### Diperbaiki (Bug)
+- **Tombol `Update engine` tidak memulai download di instalasi bersih**: sebelumnya klik pertama hanya menampilkan kotak konfirmasi kedua di bawah tombol (sering tidak terlihat), sehingga `engine.updateStart` tidak pernah terpanggil. Sekarang saat engine belum terpasang / tidak sedang LIVE, **satu klik langsung mulai mengunduh engine** (konfirmasi hanya muncul bila sedang LIVE).
+- Label tombol diubah menjadi **"Unduh engine"** (ID) / **"Download engine"** (EN) saat engine belum terpasang, dan menampilkan progress download secara langsung.
+- **Opsi "Salin dari TikTok LIVE Studio terpasang" gagal di paket rilis**: skrip `bridge/stage_runtime.ps1` sebelumnya tidak ikut masuk ZIP (hanya `bridge/app`). Sekarang seluruh folder `bridge/` disertakan di paket rilis.
+- **Skrip staging crash bila environment punya `HTTPS_PROXY` dan `https_proxy` sekaligus**: `Start-Process` di PowerShell 5.1 gagal menyusun environment block anak ("Item has already been added. Key in dictionary: 'HTTPS_PROXY'"). Ekstraktor schema MediaSDK sekarang dijalankan langsung (`& exe args`) sehingga tidak terpengaruh.
+- **Ekstraksi schema MediaSDK lebih tahan antivirus**: bila proses ekstraktor gagal sementara dengan `ERROR_ACCESS_DENIED`/sharing violation (exit 5/32/33) saat antivirus/indexer masih memegang file yang baru diunduh, updater mencoba ulang otomatis (hingga 5 kali) dengan jeda singkat.
+- **Aktivasi `.runtime` gagal `Access is denied (os error 5)` setelah ekstraksi schema**: helper proses ekstraktor / antivirus masih memegang handle di folder staging sesaat setelah ekstraksi. Rename `.runtime_staging-*` → `.runtime` sekarang dicoba ulang dengan jeda (hingga ±20 detik) dan proses yang masih berjalan dari folder staging dihentikan lebih dulu.
+- **Download engine gagal total bila koneksi CDN putus sesaat** (`WinHttpQueryDataAvailable failed` di tengah unduhan): setiap batch range (±12 MB) dan request manifest sekarang di-retry otomatis hingga 5 kali dengan jeda bertahap, tanpa mengulang dari awal.
+- Versi aplikasi dinaikkan ke 1.7.2.
+
+### Diverifikasi
+- Folder bersih tanpa `.runtime`: popup `TikTok LIVE Engine Setup` → **Download v1.41.2** → unduh 357,5 MB dari server resmi TikTok → verifikasi MD5 + Authenticode → ekstrak schema MediaSDK (42 namespace) → `.runtime` terpasang → aplikasi restart engine otomatis `bridge ready (version=1.41.2)` dan RPC/preview jalan.
+- Opsi salin lokal: `bridge/stage_runtime.ps1` dengan sumber TikTok LIVE Studio 1.41.2 terpasang (env berisi `HTTPS_PROXY` + `https_proxy`) → `STAGED_OK` dalam ±9 detik, `mediasdk_proto.json` terbentuk, `.staged_source.json` valid.
+
 ## [1.7.1] - 2026-12-21
 
 ### Diperbaiki (Bug)
