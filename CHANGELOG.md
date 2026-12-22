@@ -3,6 +3,13 @@
 Semua perubahan penting pada TikTok LIVE Studio Rust dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
 
+## [1.7.4] - 2026-12-22
+
+### Ditambahkan (Fitur)
+- **Tombol Donasi di sidebar** (ikon hati merah muda, tepat di atas tombol Settings): klik → membuka `https://sociabuzz.com/gian201103` di browser default lewat host native (`host.openExternal`, ShellExecuteW). Tautan GitHub di About juga ikut dibuka lewat helper yang sama sehingga selalu jalan di WebView2.
+- **Ikon aplikasi baru**: ikon TikTok pink-putih dengan badge kecil logo custom di kanan bawah. Ikon yang sama dipakai di file `.exe` (Explorer/Properties/shortcut), taskbar & jendela utama (`with_window_icon`), ikon tray (idle & LIVE), serta favicon UI.
+- Versi aplikasi dinaikkan ke 1.7.4.
+
 ## [1.7.3] - 2026-12-22
 
 ### Diperbaiki (Bug)
