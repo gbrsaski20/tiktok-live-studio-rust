@@ -1,1 +1,1 @@
-db8f0ca9e950a789137242f6d28bd71e55077e3a72081b9097b266419b08ba47  TikTok-Live-Studio-Rust-v1.7.3-portable.zip
+ca9f321aeca6aa15219f1e51a874f44da41a634155d2654e1b08157bb86ac25d  TikTok-Live-Studio-Rust-v1.7.4-portable.zip
