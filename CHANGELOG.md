@@ -3,6 +3,18 @@
 Semua perubahan penting pada TikTok LIVE Studio Rust dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
 
+## [1.7.3] - 2026-12-22
+
+### Diperbaiki (Bug)
+- **Foto profil selalu sinkron dengan TikTok** (bukan placeholder lama): `auth.getProfile` dan `buildAuthStatus` sekarang mengambil avatar dari endpoint profil resmi (`webcast/game/user/profile/self` → `avatar_large/medium/thumb`, URL foto profil TikTok yang sebenarnya). Sebelumnya avatar jatuh ke `passport/web/account/info.avatar_url` yang isinya gambar placeholder statis (`img/user-avatar-musically/...`) sehingga foto yang tampil di kartu profil / Home / TitleBar / rail bukan foto TikTok. Modal profil juga otomatis refresh data akun tiap kali dibuka, dan gambar avatar punya fallback huruf awal bila URL kedaluwarsa/gagal dimuat.
+- **Bisa pakai TikTok LIVE Studio ori tanpa unduh ulang — folder bisa diarahkan manual**: popup *TikTok LIVE Engine Setup* dan **Settings → Engine** kini punya kolom path + tombol **Browse… / Pilih folder…** (dialog folder native Windows) + **Check**. Arahkan ke folder TikTok LIVE Studio (folder versi `...\1.41.2`, folder instalasi `...\TikTok LIVE Studio`, atau folder induknya) → klik **Copy from installed TikTok LIVE Studio** → engine disalin ke `.runtime`, tanpa download ±357 MB. Deteksi otomatis (Program Files / LocalAppData) tetap jalan seperti sebelumnya.
+- **Peringatan "Windows protected your PC" (SmartScreen)**: exe sekarang punya resource lengkap — ikon aplikasi, manifest Windows (asInvoker, longPathAware, supportedOS), dan VersionInfo (ProductName/FileDescription/Company/versi 1.7.3) sehingga tampil sebagai aplikasi yang benar di Explorer/Properties. Paket ZIP menyertakan **`Start-TikTok-Live-Studio.cmd`** yang menghapus tanda "downloaded from the Internet" lalu membuka aplikasi tanpa prompt SmartScreen. (Build tetap unsigned — peringatan bisa muncul jika exe dijalankan langsung; klik *More info → Run anyway* atau pakai launcher.)
+- Versi aplikasi dinaikkan ke 1.7.3.
+
+### Diverifikasi
+- Foto profil: dibandingkan langsung dengan API TikTok memakai sesi login asli — `avatar_large` dari `profile/self` = foto profil TikTok saat ini; `account/info.avatar_url` = placeholder lama. Aplikasi menampilkan foto dari `profile/self`.
+- Folder manual: ekstrak ZIP bersih → popup → Browse/paste folder → Check → Copy → `.runtime` terpasang → `bridge ready (version=1.41.2)`.
+
 ## [1.7.2] - 2026-12-22
 
 ### Ditambahkan (Fitur)
