@@ -3,6 +3,19 @@
 Semua perubahan penting pada TikTok LIVE Studio Rust dicatat di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/) dan [Semantic Versioning](https://semver.org/lang/id/).
 
+## [1.7.5] - 2026-12-23
+
+### Diperbaiki (Bug)
+- **Layar hitam (black screen) setelah splash di laptop GPU hybrid (mis. Intel i5 gen 9 + NVIDIA GTX 1650, Windows 11)**: UI sekarang memakai WebView2 dengan akselerasi hardware secara default (sebelumnya dipaksa `--disable-gpu`), dengan `CalculateNativeWinOcclusion` dan throttling background dimatikan supaya Chromium tidak berhenti menggambar saat jendela tertutup jendela lain / sembunyi ke tray.
+- **Pemulihan otomatis (watchdog)**: halaman mengirim heartbeat `ui.beat` tiap 2 detik ke host. Jika renderer WebView2 crash / hang (jendela hitam), host mendeteksinya (event `ProcessFailed` + heartbeat hilang), mencatat ke `host.log`, lalu otomatis restart aplikasi sekali dalam mode render alternatif (hardware ↔ software). Tidak ada loop restart.
+- **Mode render bisa diatur manual di Settings → Engine**: kartu baru **Display / render mode** menampilkan mode aktif (Hardware/Software), versi WebView2, umur heartbeat terakhir, tombol **Use software rendering / Back to hardware rendering** (simpan preferensi ke `.userdata/ui-software-mode.flag` lalu restart), dan tombol **Restart app**. Bisa juga dipaksa lewat env `TTL_SOFTWARE_UI=1` atau custom args `TTL_WEBVIEW_ARGS`.
+- Error JavaScript tak tertangkap (`window.onerror` / `unhandledrejection`) kini dicatat ke `host.log` untuk diagnosis.
+- Versi aplikasi dinaikkan ke 1.7.5.
+
+### Diverifikasi
+- Ekstrak bersih: start hardware → `ui: page ready`; toggle software di Settings → file flag tertulis → app restart → `ui: render mode=software` → UI tampil normal; kembali ke hardware → flag dihapus → restart → `render mode=hardware`.
+- Simulasi crash: renderer WebView2 dimatikan paksa → log `WebView2 process failed kind=renderer-exited` → watchdog mendeteksi heartbeat hilang → otomatis pindah ke software + relaunch → `ui: page ready`.
+
 ## [1.7.4] - 2026-12-22
 
 ### Ditambahkan (Fitur)
